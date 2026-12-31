@@ -314,4 +314,689 @@
   }
   .pub-bar-total {
     font-size: 0.76rem;
-    font-weight
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .pub-stack {
+    width: 34px;
+    display: flex;
+    flex-direction: column-reverse;
+    border-radius: 2px 2px 0 0;
+    overflow: hidden;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  .pub-bar-col:hover .pub-stack {
+    transform: scaleY(1.04);
+    transform-origin: bottom;
+    opacity: 0.88;
+  }
+  .seg-journal { background: var(--accent); }
+  .seg-book    { background: var(--accent-book); }
+  .seg-conf    { background: var(--accent-conf); }
+
+  .pub-year-row {
+    display: flex;
+    gap: 24px;
+    padding: 6px 4px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .pub-year-lbl {
+    flex: 1;
+    max-width: 84px;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .pub-year-lbl:hover {
+    color: var(--accent);
+  }
+
+  /* 카테고리 필터 바 (jheer 하위 점프 스타일) */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+  .filter-btn {
+    background: transparent;
+    border: 1px solid var(--rule);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .filter-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .filter-btn.active {
+    background: var(--text);
+    border-color: var(--text);
+    color: #fff;
+  }
+
+  /* 논문 리스트 (좌측 연도 스파인 + 우측 서지정보) */
+  .year-block {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr);
+    gap: 18px;
+    padding: 12px 10px 6px;
+    margin: 0 -10px 10px;
+    border-radius: 4px;
+    border-top: 1px solid #f1f3f5;
+    transition: background-color 0.4s ease;
+  }
+  .year-block:first-child {
+    border-top: none;
+  }
+  .year-label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+    padding-top: 1px;
+  }
+  .pub-entry {
+    margin-bottom: 13px;
+    font-size: 0.93rem;
+    line-height: 1.48;
+  }
+  .pub-title {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .pub-venue {
+    font-style: italic;
+    color: #363b40;
+  }
+  .pub-vol {
+    color: var(--muted);
+    font-size: 0.87rem;
+  }
+  .pub-type-tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    background: #f3f4f6;
+    padding: 1px 5px;
+    border-radius: 2px;
+    margin-left: 6px;
+  }
+
+  .flash-highlight {
+    background-color: var(--highlight);
+  }
+
+  /* 모바일 반응형 */
+  @media (max-width: 780px) {
+    .page-wrap {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding: 32px 18px 64px;
+    }
+    .sidebar {
+      position: static;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 16px;
+    }
+    .cv-row, .grant-entry, .year-block {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+  <!-- ===== 좌측 프로필 사이드바 ===== -->
+  <aside class="sidebar">
+    <h1 class="brand-name"><strong>yujong</strong> park</h1>
+    <p class="brand-sub">Professor · Applied Linguistics</p>
+
+    <div class="side-block">
+      <strong>Sungkyunkwan University</strong>
+      Dept. of English Language &amp; Literature<br />
+      Seoul, Republic of Korea
+    </div>
+
+    <div class="side-block">
+      <!-- 실제 연구실 호수와 이메일로 수정하세요 -->
+      Toegye Hall of Humanities<br />
+      Jongno-gu, Seoul, Korea<br />
+      <a href="mailto:yujong@skku.edu">yujong (at) skku.edu</a>
+    </div>
+
+    <div class="side-block">
+      <strong>Research Areas</strong>
+      <div class="tag-list">
+        <span class="tag-chip">Conversation Analysis</span>
+        <span class="tag-chip">Human–AI Interaction</span>
+        <span class="tag-chip">L2 Speaking &amp; Writing</span>
+        <span class="tag-chip">Multimodality &amp; ELF</span>
+        <span class="tag-chip">Classroom Discourse</span>
+      </div>
+    </div>
+
+    <ul class="side-links">
+      <!-- 실제 프로필 링크 주소를 넣어주세요 -->
+      <li><a href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar ↗</a></li>
+      <li><a href="https://orcid.org/" target="_blank" rel="noopener">ORCID ↗</a></li>
+      <li><a href="#pubs">Curriculum Vitae</a></li>
+    </ul>
+  </aside>
+
+  <!-- ===== 우측 메인 영역 ===== -->
+  <main>
+    <nav class="top-nav">
+      <a href="#about">about</a>
+      <a href="#appointments">employment</a>
+      <a href="#grants">grants &amp; funding</a>
+      <a href="#pubs">publications</a>
+    </nav>
+
+    <!-- About -->
+    <section id="about">
+      <p class="bio-text">
+        I am a Professor in the Department of English Language and Literature at Sungkyunkwan University.
+        My research examines second language interaction, conversation analysis, generative AI in language learning,
+        and multimodal practices in institutional and English as a Lingua Franca (ELF) settings.
+      </p>
+    </section>
+
+    <!-- Employment / Education 요약 (필요 시 자유롭게 추가·삭제) -->
+    <section id="appointments">
+      <div class="sec-header">
+        <h2 class="sec-title">academic appointments</h2>
+      </div>
+      <div class="cv-row">
+        <div class="cv-year">Present</div>
+        <div class="cv-main">
+          <strong>Sungkyunkwan University</strong>, Seoul, Korea
+          <div class="cv-sub">Professor, Department of English Language and Literature</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grants & Funding (2023~) -->
+    <section id="grants">
+      <div class="sec-header">
+        <h2 class="sec-title">grants &amp; funding</h2>
+        <span class="sec-note">2023 – Present · click a timeline bar to jump</span>
+      </div>
+
+      <div class="viz-strip">
+        <div class="viz-header">
+          <span>Active &amp; Recent Projects (2023–)</span>
+          <div class="legend">
+            <span class="legend-item"><span class="swatch" style="background:var(--accent)"></span>PI</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--accent-book)"></span>Co-I</span>
+          </div>
+        </div>
+        <div id="gantt-axis" class="gantt-axis"></div>
+        <div id="gantt-rows"></div>
+      </div>
+
+      <div id="grants-list"></div>
+    </section>
+
+    <!-- Publications (2023~) -->
+    <section id="pubs">
+      <div class="sec-header">
+        <h2 class="sec-title">refereed publications</h2>
+        <span class="sec-note">2023 – Present · click any year bar to jump</span>
+      </div>
+
+      <!-- 미니멀 누적 막대 차트 -->
+      <div class="viz-strip">
+        <div class="viz-header">
+          <span id="pub-count-summary">Publications since 2023</span>
+          <div class="legend">
+            <span class="legend-item"><span class="swatch seg-journal"></span>Journal</span>
+            <span class="legend-item"><span class="swatch seg-book"></span>Book / Chapter</span>
+            <span class="legend-item"><span class="swatch seg-conf"></span>Conference</span>
+          </div>
+        </div>
+        <div id="pub-bars" class="pub-chart-wrap"></div>
+        <div id="pub-years" class="pub-year-row"></div>
+      </div>
+
+      <!-- 유형 필터 버튼 -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All (2023–)</button>
+        <button class="filter-btn" data-filter="journal">Journal Articles</button>
+        <button class="filter-btn" data-filter="book">Books &amp; Chapters</button>
+        <button class="filter-btn" data-filter="conference">Conference Papers</button>
+      </div>
+
+      <!-- 연도별 논문 리스트 -->
+      <div id="pubs-container"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const START_YEAR = 2023; // 2023년 이후 항목만 자동 표시
+
+  /* =====================================================================
+     1. GRANTS 데이터 (2023년 이후 수행 과제명·기간으로 수정해 주세요)
+     ===================================================================== */
+  const grantsData = [
+    {
+      id: "grant-nrf-1",
+      start: 2024,
+      end: 2027,
+      role: "PI",
+      isCoI: false,
+      ongoing: true,
+      agency: "National Research Foundation of Korea (NRF)",
+      shortLabel: "NRF · AI & L2 Interaction",
+      title: "[실제 수행 중인 연구과제명을 여기에 입력해 주세요]"
+    },
+    {
+      id: "grant-2",
+      start: 2023,
+      end: 2025,
+      role: "Co-I",
+      isCoI: true,
+      ongoing: false,
+      agency: "Institutional / Collaborative Research Grant",
+      shortLabel: "Collaborative Research",
+      title: "[추가 연구과제가 있다면 입력하고, 없으면 이 블록({ ... })을 삭제하세요]"
+    }
+  ];
+
+  /* =====================================================================
+     2. PUBLICATIONS 데이터 (보내주신 목록 반영 완료 · 2022년 이전 자동 제외)
+     - type: "journal" | "book" | "conference"
+     - 2023년 논문이 있다면 아래 배열에 { year: 2023, type: "journal", ... } 로 추가하세요!
+     - authors 나 url 항목을 원하시면 선택적으로 채워 넣으실 수 있습니다.
+     ===================================================================== */
+  const pubsData = [
+    // --- 2026 Journal Articles ---
+    {
+      year: 2026,
+      type: "journal",
+      title: "Testing to play: retrieval-gated game design with generative AI in vocabulary learning",
+      venue: "Innovation in Language Learning and Teaching",
+      volume: "21(5)",
+      url: ""
+    },
+    {
+      year: 2026,
+      type: "journal",
+      title: "Conversation by design: repair and interactional competence in L2 talk with an AI speaking application",
+      venue: "Applied Linguistics",
+      volume: "48(1)",
+      url: ""
+    },
+    {
+      year: 2026,
+      type: "journal",
+      title: "Unpacking English Language Teachers' Professional Learning Needs in the Age of AI: A Descriptive Qualitative Analysis of Perceptions, Expectations and Suggested Supports",
+      venue: "European Journal of Education",
+      volume: "61(1)",
+      url: ""
+    },
+    {
+      year: 2026,
+      type: "journal",
+      title: "When Does Corrective Feedback Become Mediation? On-Screen Feedback in AI-Based L2 Speaking App Interaction",
+      venue: "멀티미디어 언어교육 (Multimedia-Assisted Language Learning)",
+      volume: "29(3)",
+      url: ""
+    },
+    {
+      year: 2026,
+      type: "journal",
+      title: "The guilt economy: Mediated discourse and the commercialisation of working motherhood in Korean Instagram advertising",
+      venue: "Discourse, Context & Media",
+      volume: "73(3)",
+      url: ""
+    },
+    {
+      year: 2026,
+      type: "journal",
+      title: "Promoting revision in L2 writing: A mixed-methods study on the role of specialized AI feedback agents",
+      venue: "Language Learning & Technology",
+      volume: "30(1)",
+      url: ""
+    },
+    {
+      year: 2026,
+      type: "journal",
+      title: "Claiming Epistemic Independence Through Ani Kuntey-Prefaced Turns in Korean",
+      venue: "East Asian Pragmatics",
+      volume: "11(2)",
+      url: ""
+    },
+    {
+      year: 2026,
+      type: "journal",
+      title: "Who Belongs Here? Ethnic Labeling, Linguistic Capital, and National Boundary-Making in Korean University ELF Interactions",
+      venue: "Journal of Intercultural Communication Research",
+      volume: "56(1)",
+      url: ""
+    },
+    {
+      year: 2026,
+      type: "journal",
+      title: "More Than Words: The Multimodal Practice of Repetition in English as a Lingua Franca Interactions",
+      venue: "International Journal of Applied Linguistics",
+      volume: "37(1)",
+      url: ""
+    },
+    {
+      year: 2026,
+      type: "journal",
+      title: "From Gutenberg to the classroom: large-scale generation and validation of vocabulary-controlled EFL reading materials",
+      venue: "Language Testing in Asia",
+      volume: "17(1)",
+      url: ""
+    },
+    {
+      year: 2026,
+      type: "journal",
+      title: "Constructing ‘the foreigner’: an analysis of ethnic labels in English as a Lingua Franca interactions in a Korean university",
+      venue: "International Journal of Multilingualism",
+      volume: "23(4)",
+      url: ""
+    },
+    {
+      year: 2026,
+      type: "journal",
+      title: "Exploring the Role of AI Technology Adoption in at-Risk Students' Absenteeism and Boredom",
+      venue: "International Journal of TESOL Studies",
+      volume: "8(1)",
+      url: ""
+    },
+
+    // --- 2026 Conference Papers ---
+    {
+      year: 2026,
+      type: "conference",
+      title: "Co-constructing Interactional Competence: L2 Peer and Human-AI Interaction and Foreign Language Education",
+      venue: "서울대학교 외국어교육연구소 심포지엄",
+      volume: "대한민국",
+      url: ""
+    },
+    {
+      year: 2026,
+      type: "conference",
+      title: "AI Speaking Apps as Conversation Partners: Promise and Limits for EFL Learners",
+      venue: "한국응용언어학회 (ALAK)",
+      volume: "대한민국",
+      url: ""
+    },
+
+    // --- 2025 Journal Articles ---
+    {
+      year: 2025,
+      type: "journal",
+      title: "Not a Bug, a Feature? How Repetition Enhances Perceived Naturalness in Synthesized Conversation",
+      venue: "International Journal of Human–Computer Interaction",
+      volume: "42(1)",
+      url: ""
+    },
+    {
+      year: 2025,
+      type: "journal",
+      title: "Evaluating a GPT-driven Educational Platform for Training English Learners’ Question-Asking Skills",
+      venue: "Proceedings of the IEEE",
+      volume: "1(1)",
+      url: ""
+    },
+    {
+      year: 2025,
+      type: "journal",
+      title: "Activity contamination in a problematic call made to the Korean emergency center",
+      venue: "Pragmatics and Society",
+      volume: "17(1)",
+      url: ""
+    },
+
+    // --- 2025 Conference Papers ---
+    {
+      year: 2025,
+      type: "conference",
+      title: "아동문학기반 영어 학습 자료 자동 생성 모델의 실효성 연구",
+      venue: "서울교대 2025년 연례학술대회",
+      volume: "대한민국",
+      url: ""
+    },
+    {
+      year: 2025,
+      type: "conference",
+      title: "Generating Reading Materials for Young EFL Learners Using Digital Libraries",
+      venue: "Applied Linguistics Association of Korea (ALAK)",
+      volume: "대한민국",
+      url: ""
+    },
+    {
+      year: 2025,
+      type: "conference",
+      title: "언어 교육의 현주소와 미래 전망 – 한국 영어 교육을 중심으로",
+      venue: "한국언어문화교육학회",
+      volume: "대한민국",
+      url: ""
+    },
+
+    // --- 2024 Journal Articles & Books ---
+    {
+      year: 2024,
+      type: "journal",
+      title: "Effects of Using a GPT-based Application for Building EFL Students’ Question-asking Skills",
+      venue: "Foreign Languages Education",
+      volume: "31(4)",
+      url: ""
+    },
+    {
+      year: 2024,
+      type: "book",
+      title: "Facework in Patient Requests for Treatment Recommendations in Korean Medical Interactions: The Use of Main Clause Omission (Ch. 10)",
+      venue: "Exploring Korean Politeness Across Online and Offline Interactions · Springer Nature",
+      volume: "Co-authored",
+      url: ""
+    },
+    {
+      year: 2024,
+      type: "book",
+      title: "Navigating Friendships in Interaction: Discursive and Ethnographic Perspectives",
+      venue: "Routledge",
+      volume: "Co-authored",
+      url: ""
+    }
+  ];
+
+  /* ===== 스크롤 점프 & 은은한 하이라이트 ===== */
+  function jumpAndFlash(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.remove("flash-highlight");
+    void el.offsetWidth;
+    el.classList.add("flash-highlight");
+    setTimeout(() => el.classList.remove("flash-highlight"), 1800);
+  }
+
+  /* ===== 1. Grants 렌더링 ===== */
+  const activeGrants = grantsData.filter(g => g.end >= START_YEAR);
+  const maxGrantYear = Math.max(2027, ...activeGrants.map(g => g.end));
+  const grantSpan = maxGrantYear - START_YEAR + 1;
+
+  const gAxis = document.getElementById("gantt-axis");
+  gAxis.style.gridTemplateColumns = `repeat(${grantSpan}, 1fr)`;
+  for (let y = START_YEAR; y <= maxGrantYear; y++) {
+    const s = document.createElement("span");
+    s.textContent = y;
+    gAxis.appendChild(s);
+  }
+
+  const gRows = document.getElementById("gantt-rows");
+  const gList = document.getElementById("grants-list");
+
+  activeGrants.forEach(g => {
+    const sYear = Math.max(START_YEAR, g.start);
+    const leftPct = ((sYear - START_YEAR) / grantSpan) * 100;
+    const widthPct = ((g.end - sYear + 1) / grantSpan) * 100;
+
+    const row = document.createElement("div");
+    row.className = "gantt-row";
+    const bar = document.createElement("div");
+    bar.className = "gantt-bar" + (g.isCoI ? " co-i" : "");
+    bar.style.left = `${leftPct}%`;
+    bar.style.width = `calc(${widthPct}% - 4px)`;
+    bar.textContent = `${g.start}–${g.end} · ${g.shortLabel}`;
+    bar.addEventListener("click", () => jumpAndFlash(g.id));
+    row.appendChild(bar);
+    gRows.appendChild(row);
+
+    const entry = document.createElement("div");
+    entry.className = "grant-entry";
+    entry.id = g.id;
+    entry.innerHTML = `
+      <div class="cv-year">${g.start} – ${g.end}</div>
+      <div class="cv-main">
+        <strong>${g.title}</strong>
+        <span class="pill">${g.role}</span>
+        ${g.ongoing ? '<span class="pill">Ongoing</span>' : ''}
+        <div class="cv-sub">${g.agency}</div>
+      </div>
+    `;
+    gList.appendChild(entry);
+  });
+
+  /* ===== 2. Publications 차트 & 리스트 렌더링 ===== */
+  let currentFilter = "all";
+
+  function renderPublications() {
+    const basePubs = pubsData.filter(p => p.year >= START_YEAR);
+    const visiblePubs = currentFilter === "all"
+      ? basePubs
+      : basePubs.filter(p => p.type === currentFilter);
+
+    const maxPubYear = Math.max(2026, ...basePubs.map(p => p.year));
+    const years = [];
+    for (let y = START_YEAR; y <= maxPubYear; y++) years.push(y);
+
+    // 요약 텍스트 업데이트
+    document.getElementById("pub-count-summary").textContent =
+      `${visiblePubs.length} items shown (${START_YEAR}–${maxPubYear})`;
+
+    // 연도별 유형 카운트
+    const stats = {};
+    years.forEach(y => { stats[y] = { journal: 0, book: 0, conference: 0, total: 0 }; });
+    visiblePubs.forEach(p => {
+      if (!stats[p.year]) return;
+      stats[p.year][p.type] = (stats[p.year][p.type] || 0) + 1;
+      stats[p.year].total += 1;
+    });
+    const maxTotal = Math.max(1, ...years.map(y => stats[y].total));
+
+    // 누적 막대 렌더링
+    const barsEl = document.getElementById("pub-bars");
+    const yearsEl = document.getElementById("pub-years");
+    barsEl.innerHTML = "";
+    yearsEl.innerHTML = "";
+
+    years.forEach(y => {
+      const st = stats[y];
+      const maxBarPx = 76;
+      const jH = Math.round((st.journal / maxTotal) * maxBarPx);
+      const bH = Math.round((st.book / maxTotal) * maxBarPx);
+      const cH = Math.round((st.conference / maxTotal) * maxBarPx);
+
+      const col = document.createElement("div");
+      col.className = "pub-bar-col";
+      col.title = `${y}: ${st.total} publications`;
+      col.innerHTML = `
+        <div class="pub-bar-total">${st.total > 0 ? st.total : "–"}</div>
+        <div class="pub-stack" style="${st.total === 0 ? 'height:3px;background:#e6e8eb;' : ''}">
+          ${jH > 0 ? `<div class="seg-journal" style="height:${Math.max(4, jH)}px"></div>` : ""}
+          ${bH > 0 ? `<div class="seg-book" style="height:${Math.max(4, bH)}px"></div>` : ""}
+          ${cH > 0 ? `<div class="seg-conf" style="height:${Math.max(4, cH)}px"></div>` : ""}
+        </div>
+      `;
+      col.addEventListener("click", () => {
+        if (st.total > 0) jumpAndFlash(`year-${y}`);
+      });
+      barsEl.appendChild(col);
+
+      const yLbl = document.createElement("div");
+      yLbl.className = "pub-year-lbl";
+      yLbl.textContent = y;
+      yLbl.addEventListener("click", () => {
+        if (st.total > 0) jumpAndFlash(`year-${y}`);
+      });
+      yearsEl.appendChild(yLbl);
+    });
+
+    // 연도별 리스트 렌더링 (최신순)
+    const listEl = document.getElementById("pubs-container");
+    listEl.innerHTML = "";
+
+    const typeLabelMap = {
+      journal: "",
+      book: "Book / Chapter",
+      conference: "Conference"
+    };
+
+    [...years].reverse().forEach(y => {
+      const items = visiblePubs.filter(p => p.year === y);
+      if (items.length === 0) return;
+
+      const block = document.createElement("div");
+      block.className = "year-block";
+      block.id = `year-${y}`;
+
+      const entriesHtml = items.map(p => {
+        const tag = typeLabelMap[p.type]
+          ? `<span class="pub-type-tag">${typeLabelMap[p.type]}</span>`
+          : "";
+        const link = p.url
+          ? ` <a href="${p.url}" target="_blank" rel="noopener">[link ↗]</a>`
+          : "";
+        const vol = p.volume ? `, <span class="pub-vol">${p.volume}</span>` : "";
+        const authors = p.authors ? `${p.authors}. ` : "";
+        return `
+          <div class="pub-entry">
+            <span class="pub-title">${p.title}</span>.${link}
+            ${authors}<span class="pub-venue">${p.venue}</span>${vol}.${tag}
+          </div>
+        `;
+      }).join("");
+
+      block.innerHTML = `
+        <div class="year-label">${y}</div>
+        <div>${entriesHtml}</div>
+      `;
+      listEl.appendChild(block);
+    });
+  }
+
+  // 필터 버튼 이벤트 연결
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.dataset.filter;
+      renderPublications();
+    });
+  });
+
+  renderPublications();
+</script>
+</body>
+</html>
