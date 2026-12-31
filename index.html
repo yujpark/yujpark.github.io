@@ -54,6 +54,17 @@
     top: 48px;
   }
 
+  .profile-photo {
+    width: 148px;
+    height: 180px;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: 4px;
+    display: block;
+    margin-bottom: 16px;
+    border: 1px solid var(--rule);
+  }
+
   .brand-name {
     font-family: "Source Sans 3", sans-serif;
     font-size: 1.55rem;
@@ -285,65 +296,96 @@
     vertical-align: middle;
   }
 
-  /* 2) Publications Stacked Sparkbars (2024–2026) */
-  .pub-chart-wrap {
-    display: flex;
-    align-items: flex-end;
-    gap: 24px;
-    height: 112px;
-    padding: 12px 4px 0;
+  /* 2) Research Theme × Year Matrix (No volume counts) */
+  .theme-matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.87rem;
   }
-  .pub-bar-col {
-    flex: 1;
-    max-width: 84px;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: center;
-    cursor: pointer;
-  }
-  .pub-bar-total {
-    font-size: 0.76rem;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 4px;
-    font-variant-numeric: tabular-nums;
-  }
-  .pub-stack {
-    width: 34px;
-    display: flex;
-    flex-direction: column-reverse;
-    border-radius: 2px 2px 0 0;
-    overflow: hidden;
-    transition: transform 0.15s ease, opacity 0.15s ease;
-  }
-  .pub-bar-col:hover .pub-stack {
-    transform: scaleY(1.04);
-    transform-origin: bottom;
-    opacity: 0.88;
-  }
-  .seg-journal { background: var(--accent); }
-  .seg-book    { background: var(--accent-book); }
-  .seg-conf    { background: var(--accent-conf); }
-
-  .pub-year-row {
-    display: flex;
-    gap: 24px;
-    padding: 6px 4px 0;
-    border-top: 1px solid var(--rule);
-  }
-  .pub-year-lbl {
-    flex: 1;
-    max-width: 84px;
-    text-align: center;
-    font-size: 0.8rem;
+  .theme-matrix th {
     font-weight: 600;
     color: var(--muted);
-    cursor: pointer;
+    padding: 4px 8px 8px;
+    border-bottom: 1px solid var(--rule);
+    text-align: center;
     font-variant-numeric: tabular-nums;
   }
-  .pub-year-lbl:hover { color: var(--accent); }
+  .theme-matrix th.col-stream {
+    text-align: left;
+    padding-left: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .theme-matrix th.year-jump {
+    width: 64px;
+    cursor: pointer;
+    transition: color 0.15s ease;
+  }
+  .theme-matrix th.year-jump:hover {
+    color: var(--accent);
+  }
+  .theme-matrix td {
+    padding: 8px;
+    border-bottom: 1px dotted var(--rule);
+    text-align: center;
+    vertical-align: middle;
+  }
+  .theme-matrix tr:last-child td {
+    border-bottom: none;
+  }
+  .theme-matrix td.theme-name {
+    text-align: left;
+    padding-left: 6px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    transition: color 0.15s ease;
+  }
+  .theme-matrix td.theme-name:hover {
+    color: var(--accent);
+  }
+  .theme-matrix tr.active-theme {
+    background: var(--highlight);
+  }
+  .theme-matrix tr.active-theme td.theme-name {
+    color: var(--accent);
+  }
+  .matrix-dot {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    background: var(--accent);
+    cursor: pointer;
+    vertical-align: middle;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  .matrix-dot:hover {
+    transform: scale(1.18);
+    opacity: 0.88;
+  }
+  .matrix-empty {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #dfe3e8;
+    vertical-align: middle;
+  }
+  .theme-reset-btn {
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+  }
+  .theme-reset-btn:hover {
+    text-decoration: underline;
+  }
 
   /* Filter Buttons */
   .filter-bar {
@@ -444,16 +486,6 @@
       gap: 4px;
     }
   }
-  .profile-photo {
-    width: 148px;
-    height: 180px;
-    object-fit: cover;
-    object-position: center 20%;
-    border-radius: 4px;
-    display: block;
-    margin-bottom: 16px;
-    border: 1px solid var(--rule);
-  }
 </style>
 </head>
 <body>
@@ -495,7 +527,6 @@
       <li><a href="https://scholar.google.com/citations?user=d_51mRwAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a></li>
       <li><a href="https://orcid.org/0000-0003-2607-0958" target="_blank" rel="noopener">ORCID ↗</a></li>
       <li><a href="#pubs">Publications (2024–)</a></li>
-      
     </ul>
   </aside>
 
@@ -604,11 +635,11 @@
       </div>
     </section>
 
-    <!-- Grants & Funding (2023~) -->
+    <!-- Grants & Funding (2024~) -->
     <section id="grants">
       <div class="sec-header">
         <h2 class="sec-title">Grants &amp; Funding</h2>
-        <span class="sec-note">2023 – Present · click a timeline bar to jump</span>
+        <span class="sec-note">2024 – Present · click a timeline bar to jump</span>
       </div>
       <p class="sec-intro">
         My funded research connects conversation analysis, language education, and artificial intelligence.
@@ -618,7 +649,7 @@
 
       <div class="viz-strip">
         <div class="viz-header">
-          <span>Active &amp; Recent Projects (2023–)</span>
+          <span>Active &amp; Recent Projects (2024–)</span>
           <div class="legend">
             <span class="legend-item"><span class="swatch" style="background:var(--accent)"></span>PI</span>
             <span class="legend-item"><span class="swatch" style="background:var(--accent-book)"></span>Co-I</span>
@@ -635,7 +666,15 @@
     <section id="pubs">
       <div class="sec-header">
         <h2 class="sec-title">Refereed publications</h2>
-        <span class="sec-note">2024 – Present · click any year bar to jump</span>
+        <span class="sec-note">2024 – Present · click a stream to filter or a year to jump</span>
+      </div>
+
+      <div class="viz-strip">
+        <div class="viz-header">
+          <span id="active-theme-status">Research Streams (2024–Present)</span>
+          <button type="button" id="reset-theme-btn" class="theme-reset-btn" style="display:none;">Reset stream filter ×</button>
+        </div>
+        <table class="theme-matrix" id="theme-matrix"></table>
       </div>
 
       <div class="filter-bar">
@@ -675,7 +714,7 @@
         or audio-recorded — from educational, institutional, or multilingual settings.
       </p>
       <div class="filter-bar">
-        <button class="filter-btn student-filter active" data-scope="recent">2023–2026 Graduates</button>
+        <button class="filter-btn student-filter active" data-scope="recent">2024–2026 Graduates</button>
         <button class="filter-btn student-filter" data-scope="all">All Selected Graduates</button>
       </div>
       <div id="students-list"></div>
@@ -773,13 +812,22 @@
   ];
 
   /* =====================================================================
-     2. PUBLICATIONS (2024–2026: Merged from newer list + CV details)
+     2. PUBLICATIONS & RESEARCH STREAMS (2024–Present)
+     - themes: "ai" | "ca" | "elf" | "classroom"
      ===================================================================== */
+  const researchThemes = [
+    { id: "ai", label: "Generative AI & Language Learning" },
+    { id: "ca", label: "Conversation Analysis, Pragmatics & Institutional Talk" },
+    { id: "elf", label: "Multilingualism, ELF & Identity" },
+    { id: "classroom", label: "Classroom, Teacher & Learner Interaction" }
+  ];
+
   const pubsData = [
     // --- 2026 Journal Articles ---
     {
       year: 2026,
       type: "journal",
+      themes: ["ai"],
       authors: "",
       title: "Testing to play: retrieval-gated game design with generative AI in vocabulary learning",
       venue: "Innovation in Language Learning and Teaching",
@@ -789,6 +837,7 @@
     {
       year: 2026,
       type: "journal",
+      themes: ["ai", "ca"],
       authors: "",
       title: "Conversation by design: repair and interactional competence in L2 talk with an AI speaking application",
       venue: "Applied Linguistics",
@@ -798,6 +847,7 @@
     {
       year: 2026,
       type: "journal",
+      themes: ["ai", "classroom"],
       authors: "",
       title: "Unpacking English Language Teachers' Professional Learning Needs in the Age of AI: A Descriptive Qualitative Analysis of Perceptions, Expectations and Suggested Supports",
       venue: "European Journal of Education",
@@ -807,6 +857,7 @@
     {
       year: 2026,
       type: "journal",
+      themes: ["ai", "ca"],
       authors: "",
       title: "When Does Corrective Feedback Become Mediation? On-Screen Feedback in AI-Based L2 Speaking App Interaction",
       venue: "멀티미디어 언어교육 (Multimedia-Assisted Language Learning)",
@@ -816,6 +867,7 @@
     {
       year: 2026,
       type: "journal",
+      themes: ["ca"],
       authors: "",
       title: "The guilt economy: Mediated discourse and the commercialisation of working motherhood in Korean Instagram advertising",
       venue: "Discourse, Context & Media",
@@ -825,6 +877,7 @@
     {
       year: 2026,
       type: "journal",
+      themes: ["ai", "classroom"],
       authors: "<strong>Park, Y.</strong>",
       title: "Promoting revision in L2 writing: A mixed-methods study on the role of specialized AI feedback agents",
       venue: "Language Learning & Technology",
@@ -834,6 +887,7 @@
     {
       year: 2026,
       type: "journal",
+      themes: ["ca"],
       authors: "",
       title: "Claiming Epistemic Independence Through Ani Kuntey-Prefaced Turns in Korean",
       venue: "East Asian Pragmatics",
@@ -843,6 +897,7 @@
     {
       year: 2026,
       type: "journal",
+      themes: ["elf", "ca"],
       authors: "<strong>Park, Y.</strong>",
       title: "Who Belongs Here? Ethnic Labeling, Linguistic Capital, and National Boundary-Making in Korean University ELF Interactions",
       venue: "Journal of Intercultural Communication Research",
@@ -852,6 +907,7 @@
     {
       year: 2026,
       type: "journal",
+      themes: ["ai", "classroom"],
       authors: "Derakhshan, A., & <strong>Park, Y.</strong>",
       title: "The role of multimodal AI technologies in EFL students’ perceived positive and negative achievement emotions: An existential positive psychology (EPP) perspective",
       venue: "Language Related Research",
@@ -861,6 +917,7 @@
     {
       year: 2026,
       type: "journal",
+      themes: ["elf", "ca"],
       authors: "<strong>Park, Y.</strong>",
       title: "More Than Words: The Multimodal Practice of Repetition in English as a Lingua Franca Interactions",
       venue: "International Journal of Applied Linguistics",
@@ -870,6 +927,7 @@
     {
       year: 2026,
       type: "journal",
+      themes: ["ai", "classroom"],
       authors: "Derakhshan, A., Lalli, G. S., & <strong>Park, Y.</strong>",
       title: "Unpacking EFL teachers’ perceived opportunities and challenges of multimodal AI-driven language testing",
       venue: "Language Testing in Asia",
@@ -879,6 +937,7 @@
     {
       year: 2026,
       type: "journal",
+      themes: ["ai", "classroom"],
       authors: "<strong>Park, Y.</strong>, & Derakhshan, A.",
       title: "From Gutenberg to the classroom: Large-scale generation and validation of vocabulary-controlled EFL reading materials",
       venue: "Language Testing in Asia",
@@ -888,6 +947,7 @@
     {
       year: 2026,
       type: "journal",
+      themes: ["ai", "classroom"],
       authors: "Derakhshan, A., & <strong>Park, Y.</strong>",
       title: "Exploring the role of AI adoption in under-resourced students’ psychological needs satisfaction and frustration: A fresh perspective from the METUX model",
       venue: "Journal of Education for Students Placed at Risk",
@@ -897,6 +957,7 @@
     {
       year: 2026,
       type: "journal",
+      themes: ["elf", "ca"],
       authors: "<strong>Park, Y.</strong>",
       title: "Constructing ‘the foreigner’: An analysis of ethnic labels in English as a lingua franca interactions in a Korean university",
       venue: "International Journal of Multilingualism",
@@ -906,6 +967,7 @@
     {
       year: 2026,
       type: "journal",
+      themes: ["ai", "classroom"],
       authors: "",
       title: "Exploring the Role of AI Technology Adoption in at-Risk Students' Absenteeism and Boredom",
       venue: "International Journal of TESOL Studies",
@@ -917,6 +979,7 @@
     {
       year: 2026,
       type: "conference",
+      themes: ["ai", "ca", "classroom"],
       authors: "",
       title: "Co-constructing Interactional Competence: L2 Peer and Human-AI Interaction and Foreign Language Education",
       venue: "서울대학교 외국어교육연구소 심포지엄",
@@ -926,6 +989,7 @@
     {
       year: 2026,
       type: "conference",
+      themes: ["ai", "ca"],
       authors: "",
       title: "AI Speaking Apps as Conversation Partners: Promise and Limits for EFL Learners",
       venue: "한국응용언어학회 (ALAK)",
@@ -937,6 +1001,7 @@
     {
       year: 2025,
       type: "journal",
+      themes: ["ai", "ca"],
       authors: "<strong>Park, Y.</strong>, Cho, H., & Song, J.",
       title: "Not a Bug, a Feature? How Repetition Enhances Perceived Naturalness in Synthesized Conversation",
       venue: "International Journal of Human–Computer Interaction",
@@ -946,6 +1011,7 @@
     {
       year: 2025,
       type: "journal",
+      themes: ["ai", "classroom"],
       authors: "",
       title: "Evaluating a GPT-driven Educational Platform for Training English Learners’ Question-Asking Skills",
       venue: "Proceedings of the IEEE",
@@ -955,6 +1021,7 @@
     {
       year: 2025,
       type: "journal",
+      themes: ["ca"],
       authors: "<strong>Park, Y.</strong>",
       title: "Activity contamination in a problematic call made to the Korean emergency center",
       venue: "Pragmatics and Society",
@@ -966,6 +1033,7 @@
     {
       year: 2025,
       type: "conference",
+      themes: ["ai", "classroom"],
       authors: "",
       title: "아동문학기반 영어 학습 자료 자동 생성 모델의 실효성 연구",
       venue: "서울교대 2025년 연례학술대회",
@@ -975,6 +1043,7 @@
     {
       year: 2025,
       type: "conference",
+      themes: ["ai", "classroom"],
       authors: "",
       title: "Generating Reading Materials for Young EFL Learners Using Digital Libraries",
       venue: "Applied Linguistics Association of Korea (ALAK)",
@@ -984,6 +1053,7 @@
     {
       year: 2025,
       type: "conference",
+      themes: ["classroom"],
       authors: "",
       title: "언어 교육의 현주소와 미래 전망 – 한국 영어 교육을 중심으로",
       venue: "한국언어문화교육학회",
@@ -995,6 +1065,7 @@
     {
       year: 2024,
       type: "journal",
+      themes: ["ai", "classroom"],
       authors: "<strong>Park, Y.</strong>, Bum, J., & Lim, D.",
       title: "Effects of Using a GPT-based Application for Building EFL Students’ Question-asking Skills",
       venue: "Foreign Languages Education",
@@ -1004,6 +1075,7 @@
     {
       year: 2024,
       type: "book",
+      themes: ["ca"],
       authors: "<strong>Park, Y.</strong>",
       title: "Facework in patient requests for treatment recommendations in Korean medical interactions: The use of main clause omission (Ch. 10)",
       venue: "In M. S. Kim (Ed.), Exploring Korean Politeness Across Online and Offline Interactions · Springer",
@@ -1013,6 +1085,7 @@
     {
       year: 2024,
       type: "book",
+      themes: ["ca", "elf"],
       authors: "",
       title: "Navigating Friendships in Interaction: Discursive and Ethnographic Perspectives",
       venue: "Routledge",
@@ -1020,10 +1093,11 @@
       url: ""
     },
 
-    // --- 2023 Journal Articles ---
+    // --- 2023 Journal Articles (hidden while START_YEAR = 2024) ---
     {
       year: 2023,
       type: "journal",
+      themes: ["ca"],
       authors: "<strong>Park, Y.</strong>",
       title: "“What’s your name?”: Frame mismatch and the role of identification in problematic calls made to the Korean emergency center",
       venue: "Korean Linguistics",
@@ -1115,19 +1189,84 @@
     gList.appendChild(entry);
   });
 
-  /* ===== 2. Publications Chart & List Rendering ===== */
+  /* ===== 2. Publications Theme Matrix & List Rendering ===== */
   let currentFilter = "all";
+  let currentTheme = "all";
 
-function renderPublications() {
+  function renderPublications() {
     const basePubs = pubsData.filter(p => p.year >= START_YEAR);
-    const visiblePubs = currentFilter === "all"
+    const typeFiltered = currentFilter === "all"
       ? basePubs
       : basePubs.filter(p => p.type === currentFilter);
+    const visiblePubs = currentTheme === "all"
+      ? typeFiltered
+      : typeFiltered.filter(p => (p.themes || []).includes(currentTheme));
 
     const maxPubYear = Math.max(2026, ...basePubs.map(p => p.year));
     const years = [];
     for (let y = START_YEAR; y <= maxPubYear; y++) years.push(y);
 
+    // Update status header & reset button
+    const statusEl = document.getElementById("active-theme-status");
+    const resetBtn = document.getElementById("reset-theme-btn");
+    if (currentTheme === "all") {
+      statusEl.textContent = `Research Streams (${START_YEAR}–Present)`;
+      resetBtn.style.display = "none";
+    } else {
+      const tObj = researchThemes.find(t => t.id === currentTheme);
+      statusEl.textContent = `Filtered by: ${tObj ? tObj.label : currentTheme}`;
+      resetBtn.style.display = "inline";
+    }
+
+    // Build Theme × Year Matrix (equal presence squares — no volume counts)
+    const matrixEl = document.getElementById("theme-matrix");
+    let thead = `<thead><tr><th class="col-stream">Research Stream</th>`;
+    years.forEach(y => {
+      thead += `<th class="year-jump" data-jump-year="${y}" title="Jump to ${y}">${y} ↓</th>`;
+    });
+    thead += `</tr></thead>`;
+
+    let tbody = `<tbody>`;
+    researchThemes.forEach(theme => {
+      const isRowActive = currentTheme === theme.id;
+      tbody += `<tr class="${isRowActive ? "active-theme" : ""}">`;
+      tbody += `<td class="theme-name" data-theme-id="${theme.id}">${theme.label}</td>`;
+      years.forEach(y => {
+        const hasActivity = typeFiltered.some(
+          p => p.year === y && (p.themes || []).includes(theme.id)
+        );
+        if (hasActivity) {
+          tbody += `<td><span class="matrix-dot" data-theme-id="${theme.id}" data-year="${y}" title="${theme.label} (${y}) — click to filter & jump"></span></td>`;
+        } else {
+          tbody += `<td><span class="matrix-empty"></span></td>`;
+        }
+      });
+      tbody += `</tr>`;
+    });
+    tbody += `</tbody>`;
+    matrixEl.innerHTML = thead + tbody;
+
+    // Matrix click interactions
+    matrixEl.querySelectorAll(".year-jump").forEach(th => {
+      th.addEventListener("click", () => jumpAndFlash(`year-${th.dataset.jumpYear}`));
+    });
+    matrixEl.querySelectorAll(".theme-name").forEach(td => {
+      td.addEventListener("click", () => {
+        const clicked = td.dataset.themeId;
+        currentTheme = currentTheme === clicked ? "all" : clicked;
+        renderPublications();
+      });
+    });
+    matrixEl.querySelectorAll(".matrix-dot").forEach(dot => {
+      dot.addEventListener("click", () => {
+        currentTheme = dot.dataset.themeId;
+        const targetYear = dot.dataset.year;
+        renderPublications();
+        setTimeout(() => jumpAndFlash(`year-${targetYear}`), 40);
+      });
+    });
+
+    // Render Bibliography List (Newest -> Oldest)
     const listEl = document.getElementById("pubs-container");
     listEl.innerHTML = "";
 
@@ -1169,6 +1308,11 @@ function renderPublications() {
       listEl.appendChild(block);
     });
   }
+
+  document.getElementById("reset-theme-btn").addEventListener("click", () => {
+    currentTheme = "all";
+    renderPublications();
+  });
 
   document.querySelectorAll(".filter-btn[data-filter]").forEach(btn => {
     btn.addEventListener("click", () => {
