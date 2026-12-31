@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yujong Park | Curriculum Vitae &amp; Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #1c1e21;
+    --muted: #687078;
+    --light-muted: #9aa1a9;
+    --rule: #e6e8eb;
+    --accent: #3b5998;        /* 절제된 학술 슬레이트 인디고 */
+    --accent-book: #6c8ebf;   /* Books & Chapters 차트 컬러 */
+    --accent-conf: #a9bcd0;   /* Conference 차트 컬러 */
+    --highlight: #f2f5fa;     /* 클릭 이동 시 하이라이트 배경 */
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+
+  /* ===== Jeffrey Heer 스타일 2단 레이아웃 ===== */
+  .page-wrap {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 56px 28px 96px;
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 56px;
+    align-items: start;
+  }
+
+  /* ===== 좌측 고정 프로필 사이드바 ===== */
+  .sidebar {
+    position: sticky;
+    top: 48px;
+  }
+
+  .brand-name {
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 1.55rem;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    text-transform: lowercase;
+    color: var(--text);
+    margin: 0 0 2px;
+    line-height: 1.2;
+  }
+  .brand-name strong {
+    font-weight: 700;
+  }
+
+  .brand-sub {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin: 0 0 18px;
+  }
+
+  .side-block {
+    font-size: 0.86rem;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .side-block:last-child {
+    border-bottom: none;
+  }
+  .side-block strong {
+    color: var(--text);
+    font-weight: 600;
+    display: block;
+  }
+
+  .side-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.75;
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .tag-chip {
+    font-size: 0.76rem;
+    color: var(--muted);
+    background: #f5f6f8;
+    padding: 2px 7px;
+    border-radius: 3px;
+  }
+
+  /* ===== 우측 메인 콘텐츠 & 상단 점프 내비게이션 ===== */
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(6px);
+    padding: 12px 0;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 0.88rem;
+  }
+  .top-nav a {
+    color: var(--muted);
+    font-weight: 600;
+    text-transform: lowercase;
+    letter-spacing: 0.01em;
+  }
+  .top-nav a:hover {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* 소문자 미니멀 섹션 헤더 (jheer 시그니처 스타일) */
+  section {
+    margin-bottom: 48px;
+  }
+  .sec-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--text);
+    padding-bottom: 4px;
+    margin-bottom: 18px;
+  }
+  h2.sec-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-transform: lowercase;
+    letter-spacing: 0.02em;
+    margin: 0;
+    color: var(--text);
+  }
+  .sec-note {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* 소개 및 연도-내용 2단 행 (Education / Employment 등) */
+  .bio-text {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 1.02rem;
+    line-height: 1.68;
+    color: #2b2f33;
+    margin: 0 0 12px;
+  }
+
+  .cv-row {
+    display: grid;
+    grid-template-columns: 115px minmax(0, 1fr);
+    gap: 16px;
+    margin-bottom: 12px;
+    font-size: 0.93rem;
+  }
+  .cv-year {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.86rem;
+    padding-top: 2px;
+  }
+  .cv-main strong {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .cv-sub {
+    color: var(--muted);
+    font-size: 0.87rem;
+  }
+
+  /* ===== 미니멀 인터랙티브 시각화 영역 ===== */
+  .viz-strip {
+    margin: 14px 0 26px;
+    padding: 14px 0 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .viz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .legend {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  /* 1) Grants 미니멀 타임라인 */
+  .gantt-axis {
+    display: grid;
+    font-size: 0.75rem;
+    color: var(--light-muted);
+    padding-bottom: 4px;
+    border-bottom: 1px dotted var(--rule);
+    margin-bottom: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .gantt-row {
+    position: relative;
+    height: 24px;
+    margin-bottom: 6px;
+  }
+  .gantt-bar {
+    position: absolute;
+    height: 20px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0 8px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  .gantt-bar.co-i {
+    background: var(--accent-book);
+  }
+  .gantt-bar:hover {
+    opacity: 0.86;
+    transform: translateY(-1px);
+  }
+
+  .grant-entry {
+    display: grid;
+    grid-template-columns: 115px minmax(0, 1fr);
+    gap: 16px;
+    padding: 8px 10px;
+    margin: 0 -10px 6px;
+    border-radius: 4px;
+    transition: background-color 0.4s ease;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: #eef2f9;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  /* 2) Publications 연도별 누적 스파크바 (2023~2026) */
+  .pub-chart-wrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+    height: 108px;
+    padding: 12px 4px 0;
+  }
+  .pub-bar-col {
+    flex: 1;
+    max-width: 84px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    cursor: pointer;
+  }
+  .pub-bar-total {
+    font-size: 0.76rem;
+    font-weight
