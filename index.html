@@ -638,19 +638,6 @@
         <span class="sec-note">2024 – Present · click any year bar to jump</span>
       </div>
 
-      <div class="viz-strip">
-        <div class="viz-header">
-          <span id="pub-count-summary">Publications since 2024</span>
-          <div class="legend">
-            <span class="legend-item"><span class="swatch seg-journal"></span>Journal</span>
-            <span class="legend-item"><span class="swatch seg-book"></span>Book / Chapter</span>
-            <span class="legend-item"><span class="swatch seg-conf"></span>Conference</span>
-          </div>
-        </div>
-        <div id="pub-bars" class="pub-chart-wrap"></div>
-        <div id="pub-years" class="pub-year-row"></div>
-      </div>
-
       <div class="filter-bar">
         <button class="filter-btn active" data-filter="all">All (2024–)</button>
         <button class="filter-btn" data-filter="journal">Journal Articles</button>
@@ -1131,7 +1118,7 @@
   /* ===== 2. Publications Chart & List Rendering ===== */
   let currentFilter = "all";
 
-  function renderPublications() {
+function renderPublications() {
     const basePubs = pubsData.filter(p => p.year >= START_YEAR);
     const visiblePubs = currentFilter === "all"
       ? basePubs
@@ -1140,55 +1127,6 @@
     const maxPubYear = Math.max(2026, ...basePubs.map(p => p.year));
     const years = [];
     for (let y = START_YEAR; y <= maxPubYear; y++) years.push(y);
-
-    document.getElementById("pub-count-summary").textContent =
-      `${visiblePubs.length} items shown (${START_YEAR}–${maxPubYear})`;
-
-    const stats = {};
-    years.forEach(y => { stats[y] = { journal: 0, book: 0, conference: 0, total: 0 }; });
-    visiblePubs.forEach(p => {
-      if (!stats[p.year]) return;
-      stats[p.year][p.type] = (stats[p.year][p.type] || 0) + 1;
-      stats[p.year].total += 1;
-    });
-    const maxTotal = Math.max(1, ...years.map(y => stats[y].total));
-
-    const barsEl = document.getElementById("pub-bars");
-    const yearsEl = document.getElementById("pub-years");
-    barsEl.innerHTML = "";
-    yearsEl.innerHTML = "";
-
-    years.forEach(y => {
-      const st = stats[y];
-      const maxBarPx = 78;
-      const jH = Math.round((st.journal / maxTotal) * maxBarPx);
-      const bH = Math.round((st.book / maxTotal) * maxBarPx);
-      const cH = Math.round((st.conference / maxTotal) * maxBarPx);
-
-      const col = document.createElement("div");
-      col.className = "pub-bar-col";
-      col.title = `${y}: ${st.total} publications`;
-      col.innerHTML = `
-        <div class="pub-bar-total">${st.total > 0 ? st.total : "–"}</div>
-        <div class="pub-stack" style="${st.total === 0 ? 'height:3px;background:#e6e8eb;' : ''}">
-          ${jH > 0 ? `<div class="seg-journal" style="height:${Math.max(4, jH)}px"></div>` : ""}
-          ${bH > 0 ? `<div class="seg-book" style="height:${Math.max(4, bH)}px"></div>` : ""}
-          ${cH > 0 ? `<div class="seg-conf" style="height:${Math.max(4, cH)}px"></div>` : ""}
-        </div>
-      `;
-      col.addEventListener("click", () => {
-        if (st.total > 0) jumpAndFlash(`year-${y}`);
-      });
-      barsEl.appendChild(col);
-
-      const yLbl = document.createElement("div");
-      yLbl.className = "pub-year-lbl";
-      yLbl.textContent = y;
-      yLbl.addEventListener("click", () => {
-        if (st.total > 0) jumpAndFlash(`year-${y}`);
-      });
-      yearsEl.appendChild(yLbl);
-    });
 
     const listEl = document.getElementById("pubs-container");
     listEl.innerHTML = "";
